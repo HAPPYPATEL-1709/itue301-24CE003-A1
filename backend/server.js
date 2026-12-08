@@ -1,4 +1,4 @@
-
+require("./listeners/notificationListener");
 require("dotenv").config();
 
 const express = require("express");
