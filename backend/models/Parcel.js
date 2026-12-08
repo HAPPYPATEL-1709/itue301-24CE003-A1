@@ -28,7 +28,9 @@ const parcelSchema = new mongoose.Schema(
 
     weightKg: {
       type: Number,
-      required: true
+      required: true,
+      min: 0.1,
+      max: 30
     },
 
     serviceType: {
@@ -39,7 +41,8 @@ const parcelSchema = new mongoose.Schema(
 
     charge: {
       type: Number,
-      required: true
+      required: true,
+      min: 0
     },
 
     status: {
@@ -56,5 +59,8 @@ const parcelSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+// Compound index: customer parcels sorted by newest first
+parcelSchema.index({ customerId: 1, createdAt: -1 });
 
 module.exports = mongoose.model("Parcel", parcelSchema);
